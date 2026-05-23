@@ -1,0 +1,220 @@
+<!-- Hero -->
+<section class="ni-hero">
+  <div class="ni-hero-overlay"></div>
+  <div class="ni-hero-content">
+    <span class="ni-hero-badge">LONDRINA · PARANÁ</span>
+    <h1 class="ni-hero-title">COMUNIDADE<br>SHALOM</h1>
+    <p class="ni-hero-subtitle">Uma comunidade centrada em Jesus, apaixonada pela cidade</p>
+    <button class="ni-hero-cta" (click)="openModal()">Fale Conosco</button>
+  </div>
+</section>
+
+<!-- Apresentação -->
+<section class="ni-about">
+  <div class="ni-about-inner">
+    <div class="ni-about-text">
+      <span class="ni-label">QUEM SOMOS</span>
+      <h2 class="ni-about-title">Uma igreja para todos</h2>
+      <p>
+        Somos uma comunidade cristã evangélica em Londrina — PR, com o desejo de ver a cidade
+        transformada pela vida de Cristo. Acreditamos que não importa onde você esteja na vida,
+        o que você fez ou o que foi feito com você: Jesus é por você, e nós também.
+      </p>
+      <p>
+        Somos um lugar onde ninguém atira pedras. Aqui você é bem-vindo como é, e encontrará
+        pessoas imperfeitas em constante transformação — assim como você.
+      </p>
+      <div class="ni-about-stats">
+        <div class="ni-stat">
+          <span class="ni-stat-number">+25</span>
+          <span class="ni-stat-label">Anos de história</span>
+        </div>
+        <div class="ni-stat">
+          <span class="ni-stat-number">5</span>
+          <span class="ni-stat-label">Congregações</span>
+        </div>
+        <div class="ni-stat">
+          <span class="ni-stat-number">+30</span>
+          <span class="ni-stat-label">Grupos semanais</span>
+        </div>
+      </div>
+    </div>
+    <div class="ni-about-image">
+      <img src="/main_semear.jpg" alt="Comunidade Shalom">
+    </div>
+  </div>
+</section>
+
+<!-- Equipe Pastoral -->
+<section class="ni-pastors">
+  <div class="ni-section-header">
+    <span class="ni-label ni-label--light">LIDERANÇA</span>
+    <h2 class="ni-section-title">Equipe Pastoral</h2>
+    <p class="ni-section-sub">Conheça quem cuida e serve a nossa comunidade</p>
+  </div>
+  <div class="ni-pastors-grid">
+    @for (pastor of pastors; track pastor.name) {
+    <div class="ni-pastor-card">
+      <div class="ni-pastor-photo">
+        <img [src]="pastor.photo" [alt]="pastor.name">
+      </div>
+      <div class="ni-pastor-info">
+        <span class="ni-pastor-role">{{ pastor.role }}</span>
+        <h3 class="ni-pastor-name">{{ pastor.name }}</h3>
+        <p class="ni-pastor-desc">{{ pastor.description }}</p>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Nossos Cultos -->
+<section class="ni-services">
+  <div class="ni-section-header">
+    <span class="ni-label ni-label--orange">AGENDA SEMANAL</span>
+    <h2 class="ni-section-title ni-section-title--light">Nossos Cultos</h2>
+    <p class="ni-section-sub ni-section-sub--muted">Horários e formatos das nossas reuniões</p>
+  </div>
+  <div class="ni-services-grid">
+    @for (svc of services; track svc.day) {
+    <div class="ni-service-card">
+      <div class="ni-service-icon">{{ svc.icon }}</div>
+      <div class="ni-service-body">
+        <span class="ni-service-format">{{ svc.format }}</span>
+        <h3 class="ni-service-day">{{ svc.day }}</h3>
+        <div class="ni-service-times">
+          @for (time of svc.times; track time) {
+          <span class="ni-service-time">🕐 {{ time }}h</span>
+          }
+        </div>
+        <p class="ni-service-desc">{{ svc.description }}</p>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Endereços -->
+<section class="ni-locations">
+  <div class="ni-section-header">
+    <span class="ni-label">ONDE ESTAMOS</span>
+    <h2 class="ni-section-title">Nossas Igrejas</h2>
+    <p class="ni-section-sub">Encontre a comunidade mais perto de você</p>
+  </div>
+  <div class="ni-churches-grid">
+    @for (church of churches; track church.name) {
+    <div class="ni-church-card" [class.ni-church-card--main]="church.isMain">
+      @if (church.isMain) {
+      <span class="ni-church-badge">Sede Central</span>
+      }
+      <h3 class="ni-church-name">{{ church.name }}</h3>
+      <div class="ni-church-details">
+        <div class="ni-church-detail">
+          <span class="ni-church-detail-icon">📍</span>
+          <div class="ni-church-detail-text">
+            <span>{{ church.address }}</span>
+            <span class="ni-church-city">{{ church.city }}</span>
+          </div>
+        </div>
+        <div class="ni-church-detail">
+          <span class="ni-church-detail-icon">📞</span>
+          <div class="ni-church-detail-text">
+            <span>{{ church.phone }}</span>
+          </div>
+        </div>
+        <div class="ni-church-detail">
+          <span class="ni-church-detail-icon">🕐</span>
+          <div class="ni-church-detail-text">
+            <span>{{ church.schedule }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- CTA Fale Conosco -->
+<section class="ni-cta">
+  <div class="ni-cta-inner">
+    <h2 class="ni-cta-title">Quer saber mais sobre a Shalom?</h2>
+    <p class="ni-cta-sub">Nossa equipe está pronta para te atender. Envie uma mensagem e retornaremos em breve.</p>
+    <button class="ni-cta-btn" (click)="openModal()">Enviar uma mensagem</button>
+  </div>
+</section>
+
+<!-- Modal Fale Conosco -->
+@if (showModal) {
+<div class="ni-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-label="Fale Conosco">
+  <div class="ni-modal" (click)="$event.stopPropagation()">
+    <button class="ni-modal-close" (click)="closeModal()" aria-label="Fechar">✕</button>
+
+    @if (!formSent) {
+    <div class="ni-modal-header">
+      <span class="ni-modal-icon">✉️</span>
+      <h2 class="ni-modal-title">Fale Conosco</h2>
+      <p class="ni-modal-sub">Preencha o formulário e entraremos em contato em breve</p>
+    </div>
+    <form class="ni-form" (ngSubmit)="submitForm()" #contactFormRef="ngForm">
+      <div class="ni-form-row">
+        <div class="ni-form-group">
+          <label for="ni-name">Nome *</label>
+          <input
+            id="ni-name"
+            type="text"
+            [(ngModel)]="contactForm.name"
+            name="name"
+            placeholder="Seu nome completo"
+            required
+            autocomplete="name">
+        </div>
+        <div class="ni-form-group">
+          <label for="ni-email">Email *</label>
+          <input
+            id="ni-email"
+            type="email"
+            [(ngModel)]="contactForm.email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+            autocomplete="email">
+        </div>
+      </div>
+      <div class="ni-form-group">
+        <label for="ni-phone">Telefone / WhatsApp</label>
+        <input
+          id="ni-phone"
+          type="tel"
+          [(ngModel)]="contactForm.phone"
+          name="phone"
+          placeholder="(43) 9 0000-0000"
+          autocomplete="tel">
+      </div>
+      <div class="ni-form-group">
+        <label for="ni-message">Mensagem *</label>
+        <textarea
+          id="ni-message"
+          [(ngModel)]="contactForm.message"
+          name="message"
+          rows="4"
+          placeholder="Como podemos te ajudar?"
+          required></textarea>
+      </div>
+      <button
+        type="submit"
+        class="ni-form-submit"
+        [disabled]="!contactForm.name || !contactForm.email || !contactForm.message">
+        Enviar mensagem →
+      </button>
+    </form>
+    } @else {
+    <div class="ni-form-success">
+      <span class="ni-success-icon">✅</span>
+      <h3>Mensagem enviada!</h3>
+      <p>Obrigado pelo contato, <strong>{{ contactForm.name }}</strong>. Nossa equipe retornará em breve no e-mail informado.</p>
+      <button class="ni-form-submit" (click)="closeModal()">Fechar</button>
+    </div>
+    }
+  </div>
+</div>
+}

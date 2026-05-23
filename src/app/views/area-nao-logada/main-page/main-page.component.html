@@ -1,0 +1,101 @@
+<!-- Hero section with background image -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      VER A CIDADE<br>
+      TRANSFORMADA<br>
+      PELA VIDA DE CRISTO
+    </h1>
+  </div>
+</section>
+
+<!-- Content section with white background -->
+<section class="content-section">
+  <div class="content-wrapper">
+    <img src="nao-importa-2.png" alt="Comunidade Shalom" class="content-image">
+
+    <div class="video-container">
+      <iframe
+        [src]="videoUrl"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Latest news carousel section -->
+<section class="news-carousel-section">
+  <div class="news-carousel-header">
+    <h2 class="news-carousel-title">ÚLTIMAS NOTÍCIAS</h2>
+    <p class="news-carousel-subtitle">Fique por dentro do que está acontecendo na nossa comunidade</p>
+  </div>
+
+  @if (latestNews.length > 0) {
+  <div class="carousel-wrapper">
+    <button class="carousel-btn carousel-btn--prev" (click)="prevSlide()" aria-label="Anterior">
+      &#8249;
+    </button>
+
+    <div class="carousel-track-container">
+      <div class="carousel-track" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+        @for (post of latestNews; track post.id) {
+        <div class="carousel-slide">
+          <div class="news-card">
+            @if (post.media.length > 0) {
+            <div class="news-card-image">
+              <img [src]="post.media[0].url" [alt]="post.media[0].description || post.title">
+            </div>
+            } @else {
+            <div class="news-card-image news-card-image--placeholder">
+              <span class="news-card-type-label">{{ post.type }}</span>
+            </div>
+            }
+            <div class="news-card-body">
+              <span class="news-card-date">{{ post.createdAt | date:'dd/MM/yyyy' }}</span>
+              <h3 class="news-card-title">{{ post.title }}</h3>
+              <p class="news-card-excerpt">{{ getExcerpt(post.content) }}</p>
+              @if (post.externalUrl) {
+              <a [href]="post.externalUrl" target="_blank" rel="noopener noreferrer" class="news-card-link">
+                Ver mais →
+              </a>
+              }
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <button class="carousel-btn carousel-btn--next" (click)="nextSlide()" aria-label="Próximo">
+      &#8250;
+    </button>
+  </div>
+  }
+
+  @if (latestNews.length > 1) {
+  <div class="carousel-dots">
+    @for (post of latestNews; track post.id; let i = $index) {
+    <button
+      class="carousel-dot"
+      [class.carousel-dot--active]="i === currentIndex"
+      (click)="goToSlide(i)"
+      [attr.aria-label]="'Slide ' + (i + 1)">
+    </button>
+    }
+  </div>
+  }
+</section>
+
+<!-- Nós amamos a cidade section -->
+<section class="love-city">
+  <div class="love-city-overlay"></div>
+  <div class="love-city-content">
+    <h2 class="love-city-title">NÓS AMAMOS A CIDADE</h2>
+    <p class="love-city-text">
+      Somos uma igreja centrada em Jesus. Nosso objetivo é cultivar um ambiente onde as pessoas possam encontrar Jesus e ter encontros profundos com Ele. Somos uma comunidade onde ninguém atira pedras e queremos genuinamente que você se sinta em casa. A Shalom acredita nisso: não importa onde você esteja na vida, o que você fez ou o que foi feito com você, Jesus é por você, e nós também. Mesmo que você sinta que não há mais o que fazer, sua história ainda não chegou ao fim, Jesus tem um novo começo para você. Todos nós enfrentamos lutas, mas Ele nunca nos abandonou.
+    </p>
+  </div>
+</section>

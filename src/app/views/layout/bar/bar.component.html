@@ -1,0 +1,100 @@
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" [class.open]="isOpen" (click)="close()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" [class.open]="isOpen">
+  <div class="sidebar-header">
+    <img src="/public/main_logo.jpg" alt="Comunidade Shalom" class="sidebar-logo">
+    @if (user) {
+      <span class="sidebar-header-username">{{ user.name }}</span>
+    }
+    <button class="sidebar-close" (click)="close()">✕</button>
+  </div>
+
+  <div class="sidebar-scroll">
+    <div class="sidebar-links">
+      @if (user) {
+        <a routerLink="/feed" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">🏠</span>
+          <span>Feed</span>
+        </a>
+      }
+      <a routerLink="/calendar" (click)="close()" routerLinkActive="active">
+        <span class="sidebar-icon">📅</span>
+        <span>Agenda igreja</span>
+      </a>
+      @if (isAdmin) {
+        <a routerLink="/small-groups" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">🏘️</span>
+          <span>Grupos Semanais</span>
+        </a>
+        <a routerLink="/members-list" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">👥</span>
+          <span>Membros</span>
+        </a>
+        <a routerLink="/ministry-schedule" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">📋</span>
+          <span>Escala de Ministérios</span>
+        </a>
+      }
+    </div>
+
+    @if (user) {
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Conteúdo</div>
+      <div class="sidebar-links sidebar-extra-links">
+        <a routerLink="/courses" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">📚</span>
+          <span>Cursos</span>
+        </a>
+        <a routerLink="/gallery" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">📷</span>
+          <span>Galeria</span>
+        </a>
+        <a routerLink="/prayer" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">🙏</span>
+          <span>Oração</span>
+        </a>
+        <a routerLink="/offerings" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">💛</span>
+          <span>Ofertas e Dízimos</span>
+        </a>
+        <a routerLink="/serve" (click)="close()" routerLinkActive="active">
+          <span class="sidebar-icon">🫂</span>
+          <span>Quero Servir</span>
+        </a>
+      </div>
+    }
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-links sidebar-extra-links">
+      <a routerLink="/nossa-igreja" (click)="close()" routerLinkActive="active">
+        <span class="sidebar-icon">⛪</span>
+        <span>Nossa Igreja</span>
+      </a>
+      <a routerLink="/be-part" (click)="close()" routerLinkActive="active">
+        <span class="sidebar-icon">🌟</span>
+        <span>Se torne um membro</span>
+      </a>
+      <a routerLink="/my-kids" (click)="close()" routerLinkActive="active">
+        <span class="sidebar-icon">👧</span>
+        <span>My Kids</span>
+      </a>
+      <a routerLink="/social" (click)="close()" routerLinkActive="active">
+        <span class="sidebar-icon">🌐</span>
+        <span>Redes Sociais</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    @if (user) {
+      <button (click)="logout()" class="sidebar-logout">
+        <span class="sidebar-icon">🚪</span>
+        <span>Sair</span>
+      </button>
+    }
+  </div>
+</nav>

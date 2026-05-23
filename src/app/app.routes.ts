@@ -8,16 +8,22 @@ import { Contact } from './components/contact/contact';
 import { CoursesPage } from './components/courses-page/courses-page';
 import { GalleryPage } from './components/gallery-page/gallery-page';
 import { PrayerPage } from './components/prayer-page/prayer-page';
-import { AboutUs } from './components/about-us/about-us';
 import { Serve } from './components/serve/serve';
 import { CalendarPage } from './components/calendar/calendar';
 import { MinistrySchedulePage } from './components/ministry-schedule/ministry-schedule';
 import { Profile } from './components/profile/profile';
 import { SmallGroups } from './components/small-groups/small-groups';
 import { MembersList } from './components/members-list/members-list';
+import { MainPageComponent } from './views/area-nao-logada/main-page/main-page.component';
+import { MyKidsComponent } from './views/area-nao-logada/my-kids/my-kids.component';
+import { NossaIgrejaComponent } from './views/area-nao-logada/nossa-igreja/nossa-igreja.component';
+import { BePartComponent } from './views/area-nao-logada/be-part/be-part.component';
 
 export const routes: Routes = [
-  { path: '', component: AboutUs },
+  { path: '', component: MainPageComponent },
+  { path: 'my-kids', component: MyKidsComponent },
+  { path: 'nossa-igreja', component: NossaIgrejaComponent },
+  { path: 'be-part', component: BePartComponent },
   { path: 'feed', component: Feed },
   { path: 'serve', component: Serve },
   { path: 'profile', component: Profile },

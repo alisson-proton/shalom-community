@@ -1,0 +1,160 @@
+<!-- Hero -->
+<section class="mk-hero">
+  <div class="mk-hero-overlay"></div>
+  <div class="mk-hero-content">
+    <span class="mk-hero-badge">SHALOM COMMUNITY</span>
+    <h1 class="mk-hero-title">MY KIDS</h1>
+    <p class="mk-hero-subtitle">Um lugar feito especialmente para as crianças</p>
+    <p class="mk-hero-tagline">Enquanto você participa do culto, seus filhos estão em boas mãos</p>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section class="mk-how">
+  <div class="mk-section-header">
+    <h2 class="mk-section-title">COMO FUNCIONA</h2>
+    <p class="mk-section-subtitle">Um processo simples e seguro para você e seus filhos</p>
+  </div>
+  <div class="mk-steps">
+    @for (step of steps; track step.title; let i = $index) {
+    <div class="mk-step">
+      <div class="mk-step-number">{{ i + 1 }}</div>
+      <div class="mk-step-icon">{{ step.icon }}</div>
+      <h3 class="mk-step-title">{{ step.title }}</h3>
+      <p class="mk-step-desc">{{ step.description }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- O que oferecemos -->
+<section class="mk-activities">
+  <div class="mk-section-header mk-section-header--dark">
+    <h2 class="mk-section-title mk-section-title--dark">O QUE OFERECEMOS</h2>
+    <p class="mk-section-subtitle mk-section-subtitle--dark">Atividades pensadas para cada fase do desenvolvimento</p>
+  </div>
+  <div class="mk-activity-grid">
+    @for (act of activities; track act.label) {
+    <div class="mk-activity-card">
+      <span class="mk-activity-icon">{{ act.icon }}</span>
+      <h3 class="mk-activity-label">{{ act.label }}</h3>
+      <p class="mk-activity-desc">{{ act.desc }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Carousel: estrutura e eventos -->
+<section class="mk-gallery">
+  <div class="mk-section-header">
+    <h2 class="mk-section-title">NOSSA ESTRUTURA E MOMENTOS</h2>
+    <p class="mk-section-subtitle">Conheça os ambientes e veja como foram nossos eventos</p>
+  </div>
+
+  <div class="mk-carousel-wrapper">
+    <button class="mk-carousel-btn mk-carousel-btn--prev" (click)="prevSlide()" aria-label="Anterior">&#8249;</button>
+
+    <div class="mk-carousel-track-container">
+      <div class="mk-carousel-track" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+        @for (slide of slides; track slide.title) {
+        <div class="mk-carousel-slide">
+          <div class="mk-slide-img" [style.background-image]="'url(' + slide.image + ')'">
+            <div class="mk-slide-overlay"></div>
+            <div class="mk-slide-content">
+              <span class="mk-slide-label">{{ slide.label }}</span>
+              <h3 class="mk-slide-title">{{ slide.title }}</h3>
+              <p class="mk-slide-desc">{{ slide.description }}</p>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <button class="mk-carousel-btn mk-carousel-btn--next" (click)="nextSlide()" aria-label="Próximo">&#8250;</button>
+  </div>
+
+  <div class="mk-carousel-dots">
+    @for (slide of slides; track slide.title; let i = $index) {
+    <button
+      class="mk-dot"
+      [class.mk-dot--active]="i === currentSlide"
+      (click)="goToSlide(i)"
+      [attr.aria-label]="'Slide ' + (i + 1)">
+    </button>
+    }
+  </div>
+</section>
+
+<!-- App de Check-in / Check-out -->
+<section class="mk-app">
+  <div class="mk-app-content">
+    <div class="mk-app-text">
+      <span class="mk-app-badge">TECNOLOGIA A SERVIÇO DA FAMÍLIA</span>
+      <h2 class="mk-app-title">App My Kids</h2>
+      <p class="mk-app-desc">
+        Utilizamos um aplicativo exclusivo para garantir a segurança e o bem-estar das crianças.
+        O processo de check-in gera um código único para cada criança, e apenas o responsável
+        cadastrado pode fazer o check-out — simples, rápido e totalmente seguro.
+      </p>
+      <ul class="mk-app-features">
+        <li>✅ Check-in rápido com QR code</li>
+        <li>✅ Tag de segurança personalizada</li>
+        <li>✅ Notificações para os pais</li>
+        <li>✅ Histórico de presença</li>
+        <li>✅ Check-out com código de verificação</li>
+      </ul>
+    </div>
+
+    <div class="mk-app-phones">
+      <!-- Phone: Check-in -->
+      <div class="mk-phone">
+        <div class="mk-phone-notch"></div>
+        <div class="mk-phone-screen">
+          <div class="mk-app-header-bar">
+            <span class="mk-app-header-icon">🙏</span>
+            <span class="mk-app-header-name">My Kids</span>
+          </div>
+          <div class="mk-app-screen-body">
+            <div class="mk-app-avatar">👦</div>
+            <p class="mk-app-child-name">Lucas Silva</p>
+            <p class="mk-app-child-age">5 anos · Turma Ovelhinhas</p>
+            <div class="mk-app-tag mk-app-tag--in">
+              <span class="mk-app-tag-label">TAG DE ENTRADA</span>
+              <span class="mk-app-tag-code">A42</span>
+            </div>
+            <div class="mk-app-confirm-btn">CHECK-IN CONFIRMADO ✓</div>
+          </div>
+        </div>
+        <p class="mk-phone-caption">Check-in</p>
+      </div>
+
+      <!-- Phone: Check-out -->
+      <div class="mk-phone">
+        <div class="mk-phone-notch"></div>
+        <div class="mk-phone-screen">
+          <div class="mk-app-header-bar">
+            <span class="mk-app-header-icon">🙏</span>
+            <span class="mk-app-header-name">My Kids</span>
+          </div>
+          <div class="mk-app-screen-body">
+            <p class="mk-app-checkout-label">Código de Retirada</p>
+            <div class="mk-app-qr">
+              <div class="mk-qr-grid">
+                @for (cell of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; track cell) {
+                <div class="mk-qr-cell" [class.mk-qr-cell--filled]="[1,2,3,5,7,9,11,12,14,16].includes(cell)"></div>
+                }
+              </div>
+            </div>
+            <div class="mk-app-tag mk-app-tag--out">
+              <span class="mk-app-tag-label">CÓDIGO</span>
+              <span class="mk-app-tag-code">A42</span>
+            </div>
+            <p class="mk-app-checkout-hint">Apresente ao monitor para retirar seu filho</p>
+          </div>
+        </div>
+        <p class="mk-phone-caption">Check-out</p>
+      </div>
+    </div>
+  </div>
+</section>

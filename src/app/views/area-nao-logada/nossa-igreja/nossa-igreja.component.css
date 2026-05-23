@@ -1,0 +1,739 @@
+@charset "UTF-8";
+
+:host {
+  display: block;
+}
+
+/* ── Hero ───────────────────────────────────────────── */
+.ni-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-height: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ni-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('/main_cult.jpeg') center / cover no-repeat;
+  filter: brightness(0.32);
+  z-index: 0;
+}
+
+.ni-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ni-hero-badge {
+  display: inline-block;
+  background: #F29104;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 100px;
+}
+
+.ni-hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.ni-hero-subtitle {
+  font-size: 1.2rem;
+  color: #ffffffcc;
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0;
+}
+
+.ni-hero-cta {
+  margin-top: 8px;
+  padding: 14px 36px;
+  background: #F29104;
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.ni-hero-cta:hover {
+  background: #d97c00;
+  transform: translateY(-2px);
+}
+
+/* ── Shared ─────────────────────────────────────────── */
+.ni-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #F29104;
+  margin-bottom: 8px;
+}
+
+.ni-label--light { color: #fff; opacity: 0.6; }
+.ni-label--orange { color: #F29104; }
+
+.ni-section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.ni-section-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.ni-section-title--light { color: #fff; }
+
+.ni-section-sub {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+.ni-section-sub--muted { color: #ffffff88; }
+
+/* ── Apresentação ────────────────────────────────────── */
+.ni-about {
+  background: #fff;
+  padding: 96px 24px;
+}
+
+.ni-about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.ni-about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ni-about-title {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.ni-about-text p {
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.ni-about-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid #eee;
+}
+
+.ni-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ni-stat-number {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #F29104;
+  line-height: 1;
+}
+
+.ni-stat-label {
+  font-size: 0.78rem;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ni-about-image {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 56px rgba(0, 0, 0, 0.12);
+  aspect-ratio: 4/3;
+}
+
+.ni-about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Equipe Pastoral ─────────────────────────────────── */
+.ni-pastors {
+  background: #fafafa;
+  padding: 96px 24px;
+}
+
+.ni-pastors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ni-pastor-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.ni-pastor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.ni-pastor-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.ni-pastor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.ni-pastor-card:hover .ni-pastor-photo img {
+  transform: scale(1.05);
+}
+
+.ni-pastor-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.ni-pastor-role {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #F29104;
+}
+
+.ni-pastor-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.ni-pastor-desc {
+  font-size: 0.85rem;
+  color: #777;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Nossos Cultos ───────────────────────────────────── */
+.ni-services {
+  background: #1a1a1a;
+  padding: 96px 24px;
+}
+
+.ni-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ni-service-card {
+  background: #ffffff0a;
+  border: 1px solid #ffffff14;
+  border-radius: 20px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ni-service-card:hover {
+  background: #F2910412;
+  border-color: #F2910430;
+}
+
+.ni-service-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.ni-service-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ni-service-format {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #F29104;
+}
+
+.ni-service-day {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+}
+
+.ni-service-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ni-service-time {
+  display: inline-block;
+  background: #F2910420;
+  color: #F29104;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid #F2910440;
+}
+
+.ni-service-desc {
+  font-size: 0.9rem;
+  color: #aaa;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Endereços ───────────────────────────────────────── */
+.ni-locations {
+  background: #fff;
+  padding: 96px 24px;
+}
+
+.ni-churches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ni-church-card {
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.ni-church-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  border-color: #F2910440;
+}
+
+.ni-church-card--main {
+  border-color: #F2910450;
+  background: linear-gradient(135deg, #fffaf4 0%, #fafafa 100%);
+  grid-column: 1 / -1;
+}
+
+.ni-church-badge {
+  display: inline-block;
+  background: #F2910420;
+  color: #F29104;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 100px;
+  border: 1px solid #F2910440;
+  width: fit-content;
+}
+
+.ni-church-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.ni-church-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ni-church-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.ni-church-detail-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ni-church-detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ni-church-city {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* ── CTA Fale Conosco ────────────────────────────────── */
+.ni-cta {
+  background: #F29104;
+  padding: 80px 24px;
+}
+
+.ni-cta-inner {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ni-cta-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ni-cta-sub {
+  font-size: 1rem;
+  color: #ffffffcc;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.ni-cta-btn {
+  margin-top: 8px;
+  padding: 14px 40px;
+  background: #fff;
+  color: #F29104;
+  border: none;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.ni-cta-btn:hover {
+  background: #fff3e0;
+  transform: translateY(-2px);
+}
+
+/* ── Modal ───────────────────────────────────────────── */
+.ni-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(3px);
+}
+
+.ni-modal {
+  background: #fff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 560px;
+  padding: 40px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+.ni-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f5f5f5;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #555;
+  transition: background 0.2s;
+}
+
+.ni-modal-close:hover {
+  background: #eee;
+  color: #111;
+}
+
+.ni-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.ni-modal-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.ni-modal-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.ni-modal-sub {
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0;
+}
+
+/* Form */
+.ni-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ni-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ni-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ni-form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #444;
+  letter-spacing: 0.3px;
+}
+
+.ni-form-group input,
+.ni-form-group textarea {
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.ni-form-group input:focus,
+.ni-form-group textarea:focus {
+  border-color: #F29104;
+  box-shadow: 0 0 0 3px #F2910418;
+  background: #fff;
+}
+
+.ni-form-submit {
+  padding: 14px;
+  background: #F29104;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 4px;
+}
+
+.ni-form-submit:hover:not(:disabled) {
+  background: #d97c00;
+  transform: translateY(-1px);
+}
+
+.ni-form-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Success state */
+.ni-form-success {
+  text-align: center;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ni-success-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.ni-form-success h3 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.ni-form-success p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 360px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 960px) {
+  .ni-about-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ni-pastors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ni-services-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ni-hero-title {
+    font-size: 2.8rem;
+  }
+
+  .ni-about,
+  .ni-pastors,
+  .ni-services,
+  .ni-locations,
+  .ni-cta {
+    padding: 60px 16px;
+  }
+
+  .ni-about-title,
+  .ni-section-title {
+    font-size: 1.7rem;
+  }
+
+  .ni-pastors-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .ni-churches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ni-church-card--main {
+    grid-column: auto;
+  }
+
+  .ni-about-stats {
+    gap: 20px;
+  }
+
+  .ni-modal {
+    padding: 28px 20px;
+  }
+
+  .ni-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ni-cta-title {
+    font-size: 1.6rem;
+  }
+}

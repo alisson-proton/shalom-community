@@ -1,0 +1,694 @@
+@charset "UTF-8";
+
+:host {
+  display: block;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.mk-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mk-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('/kids.jpg') center / cover no-repeat;
+  filter: brightness(0.38);
+  z-index: 0;
+}
+
+.mk-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mk-hero-badge {
+  display: inline-block;
+  background: #F29104;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 100px;
+}
+
+.mk-hero-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.mk-hero-subtitle {
+  font-size: 1.4rem;
+  color: #ffffffcc;
+  font-weight: 300;
+  margin: 0;
+}
+
+.mk-hero-tagline {
+  font-size: 1rem;
+  color: #ffffff99;
+  margin: 0;
+  max-width: 480px;
+}
+
+/* ── Shared section headers ───────────────────────────── */
+.mk-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.mk-section-header--dark {
+  margin-bottom: 40px;
+}
+
+.mk-section-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.mk-section-title--dark {
+  color: #fff;
+}
+
+.mk-section-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+.mk-section-subtitle--dark {
+  color: #ffffffaa;
+}
+
+/* ── Como funciona ────────────────────────────────────── */
+.mk-how {
+  background: #fff;
+  padding: 80px 24px;
+}
+
+.mk-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mk-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  position: relative;
+}
+
+.mk-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  right: -16px;
+  width: 32px;
+  height: 2px;
+  background: #F29104;
+  opacity: 0.4;
+}
+
+.mk-step-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #F29104;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mk-step-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.mk-step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.mk-step-desc {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Atividades ───────────────────────────────────────── */
+.mk-activities {
+  background: #1a1a1a;
+  padding: 80px 24px;
+}
+
+.mk-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.mk-activity-card {
+  background: #ffffff0f;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.mk-activity-card:hover {
+  background: #F2910418;
+  transform: translateY(-4px);
+}
+
+.mk-activity-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.mk-activity-label {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #F29104;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mk-activity-desc {
+  font-size: 0.9rem;
+  color: #ffffffaa;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Gallery carousel ─────────────────────────────────── */
+.mk-gallery {
+  background: #fafafa;
+  padding: 80px 24px;
+}
+
+.mk-carousel-wrapper {
+  display: flex;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.mk-carousel-track-container {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+}
+
+.mk-carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.mk-carousel-slide {
+  min-width: 100%;
+}
+
+.mk-slide-img {
+  position: relative;
+  height: 460px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mk-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+}
+
+.mk-slide-content {
+  position: relative;
+  z-index: 1;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mk-slide-label {
+  display: inline-block;
+  background: #F29104;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.mk-slide-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.mk-slide-desc {
+  font-size: 0.95rem;
+  color: #ffffffcc;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 540px;
+}
+
+.mk-carousel-btn {
+  background: #fff;
+  border: 2px solid #F29104;
+  color: #F29104;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mk-carousel-btn:hover {
+  background: #F29104;
+  color: #fff;
+}
+
+.mk-carousel-btn--prev { margin-right: 16px; }
+.mk-carousel-btn--next { margin-left: 16px; }
+
+.mk-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.mk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.mk-dot--active {
+  background: #F29104;
+  transform: scale(1.4);
+}
+
+/* ── App section ──────────────────────────────────────── */
+.mk-app {
+  background: #111;
+  padding: 96px 24px;
+}
+
+.mk-app-content {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mk-app-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mk-app-badge {
+  display: inline-block;
+  background: #F2910420;
+  color: #F29104;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid #F2910440;
+  width: fit-content;
+}
+
+.mk-app-title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.mk-app-desc {
+  font-size: 1rem;
+  color: #aaa;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.mk-app-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mk-app-features li {
+  font-size: 0.95rem;
+  color: #ccc;
+  font-weight: 500;
+}
+
+/* ── Phone mockups ────────────────────────────────────── */
+.mk-app-phones {
+  display: flex;
+  gap: 32px;
+  flex-shrink: 0;
+}
+
+.mk-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mk-phone-caption {
+  color: #F29104;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.mk-phone-notch {
+  position: relative;
+  z-index: 2;
+  width: 80px;
+  height: 22px;
+  background: #000;
+  border-radius: 0 0 16px 16px;
+  margin-bottom: -22px;
+  align-self: center;
+}
+
+.mk-phone-screen {
+  width: 200px;
+  height: 380px;
+  background: #1a1a2e;
+  border-radius: 28px;
+  border: 3px solid #333;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+
+.mk-app-header-bar {
+  background: #F29104;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mk-app-header-icon {
+  font-size: 1rem;
+}
+
+.mk-app-header-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.mk-app-screen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 14px;
+  gap: 8px;
+}
+
+.mk-app-avatar {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.mk-app-child-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+}
+
+.mk-app-child-age {
+  font-size: 0.7rem;
+  color: #aaa;
+  margin: 0;
+  text-align: center;
+}
+
+.mk-app-tag {
+  border-radius: 10px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.mk-app-tag--in {
+  background: #F2910422;
+  border: 1.5px solid #F29104;
+}
+
+.mk-app-tag--out {
+  background: #4CAF5022;
+  border: 1.5px solid #4CAF50;
+}
+
+.mk-app-tag-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.mk-app-tag-code {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 4px;
+}
+
+.mk-app-confirm-btn {
+  margin-top: 8px;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* QR code mockup */
+.mk-app-checkout-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mk-app-qr {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.mk-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  width: 72px;
+  height: 72px;
+}
+
+.mk-qr-cell {
+  border-radius: 2px;
+  background: #eee;
+}
+
+.mk-qr-cell--filled {
+  background: #1a1a1a;
+}
+
+.mk-app-checkout-hint {
+  font-size: 0.62rem;
+  color: #888;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+  padding: 0 4px;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .mk-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mk-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .mk-activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mk-app-content {
+    flex-direction: column;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .mk-app-badge {
+    align-self: center;
+  }
+
+  .mk-app-features {
+    align-items: center;
+  }
+
+  .mk-app-phones {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .mk-hero-title {
+    font-size: 3rem;
+  }
+
+  .mk-hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .mk-how,
+  .mk-activities,
+  .mk-gallery,
+  .mk-app {
+    padding: 56px 16px;
+  }
+
+  .mk-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mk-slide-img {
+    height: 340px;
+  }
+
+  .mk-slide-content {
+    padding: 24px 20px;
+  }
+
+  .mk-slide-title {
+    font-size: 1.2rem;
+  }
+
+  .mk-carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+  }
+
+  .mk-carousel-btn--prev { margin-right: 8px; }
+  .mk-carousel-btn--next { margin-left: 8px; }
+
+  .mk-app-title {
+    font-size: 2rem;
+  }
+
+  .mk-app-phones {
+    flex-direction: column;
+    align-items: center;
+  }
+}

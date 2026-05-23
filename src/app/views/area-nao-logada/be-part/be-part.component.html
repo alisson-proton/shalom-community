@@ -1,0 +1,325 @@
+<!-- Hero -->
+<section class="bp-hero">
+  <div class="bp-hero-overlay"></div>
+  <div class="bp-hero-content">
+    <span class="bp-hero-badge">CURSO DE INGRESSO · 10 SEMANAS</span>
+    <h1 class="bp-hero-title">DESCUBRA</h1>
+    <p class="bp-hero-subtitle">
+      Um mergulho na fé, na comunidade e no seu propósito em Deus
+    </p>
+    <button class="bp-hero-cta" (click)="openModal()">Quero me inscrever</button>
+  </div>
+</section>
+
+<!-- O que é o Descubra -->
+<section class="bp-about">
+  <div class="bp-about-inner">
+    <div class="bp-about-image">
+      <img src="/small_group.jpg" alt="Curso Descubra">
+      <div class="bp-about-image-badge">
+        <span class="bp-badge-num">10</span>
+        <span class="bp-badge-label">semanas</span>
+      </div>
+    </div>
+    <div class="bp-about-text">
+      <span class="bp-label">O QUE É O DESCUBRA</span>
+      <h2 class="bp-about-title">Seu primeiro passo como membro da Shalom</h2>
+      <p>
+        O <strong>Descubra</strong> é o curso de ingresso da Comunidade Shalom — um programa de
+        10 semanas desenhado para apresentar os fundamentos da fé cristã, a visão da nossa
+        comunidade e ajudar você a dar os próximos passos na sua caminhada com Deus.
+      </p>
+      <p>
+        Mais do que um curso teológico, é um espaço de comunidade, perguntas abertas e
+        descoberta pessoal. Você vai se sentir em casa.
+      </p>
+      <div class="bp-pills">
+        <span class="bp-pill">📅 10 semanas</span>
+        <span class="bp-pill">📍 Presencial ou Online</span>
+        <span class="bp-pill">🎓 Certificado de conclusão</span>
+      </div>
+      <button class="bp-cta-secondary" (click)="openModal()">Fazer inscrição →</button>
+    </div>
+  </div>
+</section>
+
+<!-- Conteúdo programático -->
+<section class="bp-weeks">
+  <div class="bp-section-header bp-section-header--dark">
+    <span class="bp-label bp-label--orange">CONTEÚDO PROGRAMÁTICO</span>
+    <h2 class="bp-section-title bp-section-title--light">O que você vai aprender</h2>
+    <p class="bp-section-sub bp-section-sub--muted">10 semanas divididas em 5 módulos</p>
+  </div>
+
+  <div class="bp-weeks-grid">
+    @for (module of courseWeeks; track module.title; let i = $index) {
+    <div class="bp-week-card" [class.bp-week-card--alt]="i % 2 !== 0">
+      <div class="bp-week-header">
+        <span class="bp-week-icon">{{ module.icon }}</span>
+        <div>
+          <span class="bp-week-num">Semanas {{ module.weeks }}</span>
+          <h3 class="bp-week-title">{{ module.title }}</h3>
+        </div>
+      </div>
+      <ul class="bp-week-topics">
+        @for (topic of module.topics; track topic) {
+        <li>
+          <span class="bp-topic-dot"></span>
+          {{ topic }}
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Benefícios -->
+<section class="bp-benefits">
+  <div class="bp-section-header">
+    <span class="bp-label">POR QUE FAZER O DESCUBRA</span>
+    <h2 class="bp-section-title">O que você vai ganhar</h2>
+  </div>
+  <div class="bp-benefits-grid">
+    @for (benefit of benefits; track benefit.title) {
+    <div class="bp-benefit-card">
+      <span class="bp-benefit-icon">{{ benefit.icon }}</span>
+      <h3 class="bp-benefit-title">{{ benefit.title }}</h3>
+      <p class="bp-benefit-desc">{{ benefit.desc }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Horários disponíveis -->
+<section class="bp-schedules">
+  <div class="bp-section-header bp-section-header--dark">
+    <span class="bp-label bp-label--orange">QUANDO E ONDE</span>
+    <h2 class="bp-section-title bp-section-title--light">Horários disponíveis</h2>
+    <p class="bp-section-sub bp-section-sub--muted">Escolha o horário que melhor se encaixa na sua rotina</p>
+  </div>
+  <div class="bp-schedules-grid">
+    @for (sched of schedules; track sched.id) {
+    <div class="bp-schedule-card">
+      <span class="bp-schedule-icon">🕐</span>
+      <span class="bp-schedule-label">{{ sched.label }}</span>
+    </div>
+    }
+  </div>
+  <div class="bp-schedules-cta">
+    <button class="bp-cta-btn" (click)="openModal()">Garantir minha vaga</button>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="bp-final-cta">
+  <div class="bp-final-cta-inner">
+    <span class="bp-final-cta-eyebrow">🗓️ Próxima turma em breve</span>
+    <h2 class="bp-final-cta-title">Pronto para dar o próximo passo?</h2>
+    <p class="bp-final-cta-sub">
+      Vagas limitadas. Garanta a sua e comece essa jornada de descoberta.
+    </p>
+    <button class="bp-final-cta-btn" (click)="openModal()">Fazer inscrição agora</button>
+  </div>
+</section>
+
+<!-- ── Modal ── -->
+@if (showModal) {
+<div class="bp-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-label="Inscrição Descubra">
+  <div class="bp-modal" (click)="$event.stopPropagation()">
+    <button class="bp-modal-close" (click)="closeModal()" aria-label="Fechar">✕</button>
+
+    <!-- Step indicator -->
+    @if (formStep !== 'done') {
+    <div class="bp-steps-indicator">
+      <div class="bp-step-dot" [class.bp-step-dot--active]="formStep === 'form'" [class.bp-step-dot--done]="formStep === 'payment'">
+        <span>1</span>
+        <label>Dados</label>
+      </div>
+      <div class="bp-step-line" [class.bp-step-line--done]="formStep === 'payment'"></div>
+      <div class="bp-step-dot" [class.bp-step-dot--active]="formStep === 'payment'">
+        <span>2</span>
+        <label>Pagamento</label>
+      </div>
+    </div>
+    }
+
+    <!-- Step 1: Form -->
+    @if (formStep === 'form') {
+    <div class="bp-modal-header">
+      <h2 class="bp-modal-title">Inscrição no Descubra</h2>
+      <p class="bp-modal-sub">Preencha seus dados para garantir sua vaga</p>
+    </div>
+
+    <form class="bp-form" (ngSubmit)="submitForm()">
+      <div class="bp-form-row">
+        <div class="bp-form-group">
+          <label for="bp-name">Nome completo *</label>
+          <input id="bp-name" type="text" [(ngModel)]="form.name" name="name"
+            placeholder="Seu nome completo" required autocomplete="name">
+        </div>
+        <div class="bp-form-group">
+          <label for="bp-email">Email *</label>
+          <input id="bp-email" type="email" [(ngModel)]="form.email" name="email"
+            placeholder="seu@email.com" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="bp-form-row">
+        <div class="bp-form-group">
+          <label for="bp-age">Idade *</label>
+          <input id="bp-age" type="number" [(ngModel)]="form.age" name="age"
+            placeholder="Ex: 28" min="10" max="120" required>
+        </div>
+        <div class="bp-form-group">
+          <label for="bp-profession">Profissão *</label>
+          <input id="bp-profession" type="text" [(ngModel)]="form.profession" name="profession"
+            placeholder="Ex: Engenheiro, Professor..." required>
+        </div>
+      </div>
+
+      <div class="bp-form-group">
+        <label for="bp-schedule">Horário de preferência *</label>
+        <select id="bp-schedule" [(ngModel)]="form.scheduleId" name="scheduleId" required>
+          <option value="" disabled>Selecione um horário</option>
+          @for (sched of schedules; track sched.id) {
+          <option [value]="sched.id">{{ sched.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="bp-form-row">
+        <div class="bp-form-group">
+          <label>Já foi batizado? *</label>
+          <div class="bp-radio-group">
+            <label class="bp-radio-label">
+              <input type="radio" [(ngModel)]="form.baptized" name="baptized" value="sim">
+              <span>Sim</span>
+            </label>
+            <label class="bp-radio-label">
+              <input type="radio" [(ngModel)]="form.baptized" name="baptized" value="nao">
+              <span>Não</span>
+            </label>
+            <label class="bp-radio-label">
+              <input type="radio" [(ngModel)]="form.baptized" name="baptized" value="nao-sei">
+              <span>Não sei ainda</span>
+            </label>
+          </div>
+        </div>
+        <div class="bp-form-group">
+          <label>É membro de outra igreja? *</label>
+          <div class="bp-radio-group">
+            <label class="bp-radio-label">
+              <input type="radio" [(ngModel)]="form.memberElsewhere" name="memberElsewhere" value="sim">
+              <span>Sim</span>
+            </label>
+            <label class="bp-radio-label">
+              <input type="radio" [(ngModel)]="form.memberElsewhere" name="memberElsewhere" value="nao">
+              <span>Não</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="bp-form-submit" [disabled]="!isFormValid">
+        Continuar para pagamento →
+      </button>
+    </form>
+    }
+
+    <!-- Step 2: Payment -->
+    @if (formStep === 'payment') {
+    <div class="bp-modal-header">
+      <h2 class="bp-modal-title">Confirmar inscrição</h2>
+      <p class="bp-modal-sub">Taxa de material didático</p>
+    </div>
+
+    <div class="bp-payment">
+      <div class="bp-order-summary">
+        <div class="bp-order-row">
+          <span>Curso Descubra — turma 2026</span>
+          <span class="bp-order-price">R$ 50,00</span>
+        </div>
+        <div class="bp-order-row bp-order-row--detail">
+          <span>Horário: {{ getScheduleLabel(form.scheduleId) }}</span>
+        </div>
+        <div class="bp-order-divider"></div>
+        <div class="bp-order-row bp-order-total">
+          <span>Total</span>
+          <span>R$ 50,00</span>
+        </div>
+      </div>
+
+      <div class="bp-payment-methods">
+        <button class="bp-method-tab" [class.bp-method-tab--active]="paymentMethod === 'pix'"
+          (click)="paymentMethod = 'pix'" type="button">
+          💠 PIX
+        </button>
+        <button class="bp-method-tab" [class.bp-method-tab--active]="paymentMethod === 'card'"
+          (click)="paymentMethod = 'card'" type="button">
+          💳 Cartão
+        </button>
+      </div>
+
+      @if (paymentMethod === 'pix') {
+      <div class="bp-pix-block">
+        <div class="bp-pix-qr">
+          <div class="bp-qr-mock">
+            <div class="bp-qr-inner"></div>
+          </div>
+        </div>
+        <p class="bp-pix-label">Chave PIX (CNPJ)</p>
+        <code class="bp-pix-key">12.345.678/0001-90</code>
+        <p class="bp-pix-hint">Após o pagamento, clique em "Confirmar pagamento" abaixo.</p>
+      </div>
+      }
+
+      @if (paymentMethod === 'card') {
+      <div class="bp-card-block">
+        <div class="bp-form-group">
+          <label>Número do cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+        </div>
+        <div class="bp-form-row">
+          <div class="bp-form-group">
+            <label>Validade</label>
+            <input type="text" placeholder="MM/AA" maxlength="5">
+          </div>
+          <div class="bp-form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="000" maxlength="4">
+          </div>
+        </div>
+        <div class="bp-form-group">
+          <label>Nome no cartão</label>
+          <input type="text" placeholder="NOME COMO NO CARTÃO">
+        </div>
+      </div>
+      }
+
+      <button class="bp-form-submit" (click)="confirmPayment()">
+        ✓ Confirmar pagamento — R$ 50,00
+      </button>
+    </div>
+    }
+
+    <!-- Step 3: Done -->
+    @if (formStep === 'done') {
+    <div class="bp-success">
+      <span class="bp-success-icon">🎉</span>
+      <h3>Inscrição confirmada!</h3>
+      <p>
+        Parabéns, <strong>{{ form.name }}</strong>! Sua inscrição no curso <strong>Descubra</strong> foi
+        registrada com sucesso. Você receberá as instruções no e-mail <strong>{{ form.email }}</strong>.
+      </p>
+      <div class="bp-success-detail">
+        <span>📅 {{ getScheduleLabel(form.scheduleId) }}</span>
+      </div>
+      <p class="bp-success-hint">Até lá, fique de olho na sua caixa de entrada. Nos vemos em breve! 🙌</p>
+      <button class="bp-form-submit" (click)="closeModal()">Fechar</button>
+    </div>
+    }
+
+  </div>
+</div>
+}

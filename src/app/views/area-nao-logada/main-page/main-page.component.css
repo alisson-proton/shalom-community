@@ -1,0 +1,342 @@
+@charset "UTF-8";
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: url("/tela.png") center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.content-section {
+  background: #fff;
+  min-height: 800px;
+  padding: 48px 0;
+}
+
+.content-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.content-image {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding-bottom: 56.25%; /* 16:9 */
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Nós amamos a cidade */
+.love-city {
+  position: relative;
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.love-city-overlay {
+  position: absolute;
+  inset: 0;
+  background: #F29104;
+  z-index: 0;
+}
+
+.love-city-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.love-city-title {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.love-city-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #fff;
+  font-weight: 400;
+}
+
+/* Latest news carousel */
+.news-carousel-section {
+  background: #fafafa;
+  padding: 72px 24px;
+}
+
+.news-carousel-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.news-carousel-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.news-carousel-subtitle {
+  font-size: 1rem;
+  color: #666;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.carousel-track-container {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px;
+}
+
+.news-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news-card-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.news-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-card-image--placeholder {
+  background: linear-gradient(135deg, #F29104 0%, #e07000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.news-card-type-label {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.news-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.news-card-date {
+  font-size: 0.8rem;
+  color: #F29104;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.news-card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.news-card-excerpt {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.news-card-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: #F29104;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.news-card-link:hover {
+  color: #c97a00;
+}
+
+.carousel-btn {
+  background: #fff;
+  border: 2px solid #F29104;
+  color: #F29104;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+  z-index: 1;
+}
+
+.carousel-btn:hover {
+  background: #F29104;
+  color: #fff;
+}
+
+.carousel-btn--prev {
+  margin-right: 12px;
+}
+
+.carousel-btn--next {
+  margin-left: 12px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel-dot--active {
+  background: #F29104;
+  transform: scale(1.3);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .content-section {
+    padding: 32px 0;
+  }
+  .content-wrapper {
+    gap: 28px;
+  }
+  .love-city {
+    padding: 48px 0;
+  }
+  .love-city-title {
+    font-size: 1.8rem;
+  }
+  .love-city-text {
+    font-size: 1rem;
+  }
+  .news-carousel-section {
+    padding: 48px 16px;
+  }
+  .news-carousel-title {
+    font-size: 1.5rem;
+  }
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+  .news-card-image {
+    height: 160px;
+  }
+}

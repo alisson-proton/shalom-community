@@ -1,16 +1,18 @@
 import { Component, HostListener } from '@angular/core';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
 import { MockDataService } from '../../services/mock-data.service';
-import { LoginComponent } from '../login/login.component';
+import { BarComponent } from './bar/bar.component';
+import { LoginComponent } from '../../components/login/login.component';
 
 @Component({
-  selector: 'app-header',
-  imports: [CommonModule, RouterModule, LoginComponent],
-  templateUrl: './header.html',
-  styleUrl: './header.css',
+  selector: 'app-layout',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, CommonModule, BarComponent, LoginComponent],
+  templateUrl: './layout.component.html',
+  styleUrl: './layout.component.css'
 })
-export class Header {
+export class LayoutComponent {
   sidebarOpen = false;
   showLoginModal = false;
   showUserMenu = false;
@@ -28,10 +30,6 @@ export class Header {
     return this.user?.role === 'admin';
   }
 
-  get currentFilter() {
-    return this.mockDataService.getCurrentFilter();
-  }
-
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
@@ -45,24 +43,13 @@ export class Header {
     this.showUserMenu = !this.showUserMenu;
   }
 
-  closeUserMenu(): void {
-    this.showUserMenu = false;
-  }
-
   @HostListener('document:click')
   onDocumentClick(): void {
     this.showUserMenu = false;
   }
 
-  selectFilter(filter: string): void {
-    this.mockDataService.setFilter(filter);
-    this.router.navigate(['/']);
-    this.closeSidebar();
-  }
-
   goToLogin(): void {
     this.showLoginModal = true;
-    this.closeSidebar();
   }
 
   closeLoginModal(): void {
@@ -75,17 +62,17 @@ export class Header {
   }
 
   goToProfile(): void {
-    this.closeUserMenu();
+    this.showUserMenu = false;
     this.router.navigate(['/profile']);
   }
 
   goToAbout(): void {
-    this.closeUserMenu();
+    this.showUserMenu = false;
     this.router.navigate(['/']);
   }
 
   logout(): void {
-    this.closeUserMenu();
+    this.showUserMenu = false;
     this.mockDataService.logout();
     this.router.navigate(['/']);
   }
