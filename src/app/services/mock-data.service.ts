@@ -396,6 +396,18 @@ export class MockDataService {
       location: 'Sede - Londrina',
       visibility: 'public'
     }
+    ,
+    {
+      id: 'ce_demo',
+      title: 'Mídia, culto 19h',
+      description: 'Escala de mídia para o culto das 19h (exemplo).',
+      date: new Date('2026-05-30'),
+      time: '19:00',
+      endTime: '20:30',
+      type: CalendarEventType.CULT,
+      location: 'Sede - Londrina',
+      visibility: 'members_only'
+    }
   ];
 
   private ministries: Ministry[] = [
@@ -478,7 +490,15 @@ export class MockDataService {
     }
   ];
 
-  private schedules: MinistrySchedule[] = [];
+  private schedules: MinistrySchedule[] = [
+    {
+      id: 'ms_example',
+      eventId: 'ce_demo',
+      assignments: [
+        { ministryId: 'media', memberIds: ['u12', 'u13', 'u1'] }
+      ]
+    }
+  ];
 
   private smallGroups: SmallGroup[] = [
     {
@@ -759,4 +779,5 @@ export class MockDataService {
     if (!group) return;
     group.members = group.members.filter(m => m.id !== memberId);
   }
+
 }

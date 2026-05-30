@@ -31,6 +31,8 @@ export class CalendarPage implements OnInit {
   editingEvent: CalendarEvent | null = null;
   successMessage = '';
   deleteConfirmId: string | null = null;
+  userEvents: CalendarEvent[] = [];
+  showUserEventsModal = false;
 
   readonly weekDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   readonly monthNames = [
@@ -75,7 +77,54 @@ export class CalendarPage implements OnInit {
   }
 
   loadEvents(): void {
+    const currentUser = this.user;
+
+    // Admins see all events; unauthenticated users see public events (handled by service).
+    if (currentUser && !this.isAdmin) {
+      const all = this.mockDataService.getCalendarEvents();
+      this.allEvents = all.filter(e => {
+        const sched = this.mockDataService.getScheduleForEvent(e.id);
+        return !!sched && sched.assignments.some(a => a.memberIds.includes(currentUser.id));
+      });
+      return;
+    }
+
     this.allEvents = this.mockDataService.getCalendarEvents();
+  }
+
+  createDemoEventForCurrentUser(): void {
+    // deprecated: dynamic demo creation removed; no-op kept for compatibility
+    // Use the fixed demo event defined in MockDataService (id: 'ce_demo').
+  }
+
+  // ── User events modal ───────────────────────────────────────────
+  openUserEventsModal(): void {
+    this.showUserEventsModal = true;
+    try {
+      this.loadUserEvents();
+    } catch (e) {
+      this.userEvents = [];
+      console.error('Failed to load user events', e);
+    }
+  }
+
+  closeUserEventsModal(): void {
+    this.showUserEventsModal = false;
+  }
+
+  loadUserEvents(): void {
+    // Always show the fixed demo event in the modal (event id: 'ce_demo').
+    const demo = this.mockDataService.getCalendarEvent('ce_demo');
+    if (demo) {
+      this.userEvents = [demo];
+    } else {
+      this.userEvents = [];
+    }
+  }
+
+  selectEventFromModal(ev: CalendarEvent): void {
+    this.selectDate(new Date(ev.date));
+    this.showUserEventsModal = false;
   }
 
   buildCalendar(): void {
@@ -170,6 +219,31 @@ export class CalendarPage implements OnInit {
     return type === CalendarEventType.CULT ? 'type-cult' : 'type-event';
   }
 
+  // If an event has a ministry schedule with assigned members, show it as "Escalado" (red)
+  getEventBadgeLabel(event: CalendarEvent): string {
+    const sched = this.mockDataService.getScheduleForEvent(event.id);
+    if (sched && sched.assignments.some(a => (a.memberIds || []).length > 0)) {
+      return 'Escalado';
+    }
+    return this.getEventTypeLabel(event.type);
+  }
+
+  getEventBadgeClass(event: CalendarEvent): string {
+    const sched = this.mockDataService.getScheduleForEvent(event.id);
+    if (sched && sched.assignments.some(a => (a.memberIds || []).length > 0)) {
+      return 'type-escalado';
+    }
+    return this.getEventTypeClass(event.type);
+  }
+
+  getDotClass(event: CalendarEvent): string {
+    const sched = this.mockDataService.getScheduleForEvent(event.id);
+    if (sched && sched.assignments.some(a => (a.memberIds || []).length > 0)) {
+      return 'dot-escalado';
+    }
+    return event.type === CalendarEventType.CULT ? 'dot-cult' : 'dot-event';
+  }
+
   getVisibilityLabel(v: string): string {
     return v === 'public' ? '🌍 Público' : '🔒 Membros';
   }
@@ -212,25 +286,13 @@ export class CalendarPage implements OnInit {
   }
 
   saveEvent(): void {
-    const eventData: Omit<CalendarEvent, 'id'> = {
-      title: this.form.title,
-      description: this.form.description,
-      date: new Date(this.form.date + 'T00:00:00'),
-      time: this.form.time || undefined,
-      endTime: this.form.endTime || undefined,
-      type: this.form.type,
-      location: this.form.location || undefined,
-      visibility: this.form.visibility
-    };
-
-    if (this.editingEvent) {
-      this.mockDataService.updateCalendarEvent(this.editingEvent.id, eventData);
-      this.successMessage = `Evento "${eventData.title}" atualizado com sucesso!`;
+    // Always show the fixed demo event in the modal (event id: 'ce_demo').
+    const demo = this.mockDataService.getCalendarEvent('ce_demo');
+    if (demo) {
+      this.userEvents = [demo];
     } else {
-      this.mockDataService.addCalendarEvent(eventData);
-      this.successMessage = `Evento "${eventData.title}" criado com sucesso!`;
+      this.userEvents = [];
     }
-
     this.loadEvents();
     this.buildCalendar();
     if (this.selectedDate) {

@@ -1,21 +1,21 @@
-import { Component, HostListener } from '@angular/core';
-import { RouterOutlet, RouterLink, Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MockDataService } from '../../services/mock-data.service';
 import { BarComponent } from './bar/bar.component';
+import { HeaderComponent } from './header/header.component';
 import { LoginComponent } from '../../components/login/login.component';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, CommonModule, BarComponent, LoginComponent],
+  imports: [RouterOutlet, CommonModule, BarComponent, HeaderComponent, LoginComponent],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
 export class LayoutComponent {
   sidebarOpen = false;
   showLoginModal = false;
-  showUserMenu = false;
 
   constructor(
     private mockDataService: MockDataService,
@@ -38,16 +38,6 @@ export class LayoutComponent {
     this.sidebarOpen = false;
   }
 
-  toggleUserMenu(event: MouseEvent): void {
-    event.stopPropagation();
-    this.showUserMenu = !this.showUserMenu;
-  }
-
-  @HostListener('document:click')
-  onDocumentClick(): void {
-    this.showUserMenu = false;
-  }
-
   goToLogin(): void {
     this.showLoginModal = true;
   }
@@ -59,21 +49,5 @@ export class LayoutComponent {
   onLoginSuccess(): void {
     this.showLoginModal = false;
     this.router.navigate(['/feed']);
-  }
-
-  goToProfile(): void {
-    this.showUserMenu = false;
-    this.router.navigate(['/profile']);
-  }
-
-  goToAbout(): void {
-    this.showUserMenu = false;
-    this.router.navigate(['/']);
-  }
-
-  logout(): void {
-    this.showUserMenu = false;
-    this.mockDataService.logout();
-    this.router.navigate(['/']);
   }
 }
