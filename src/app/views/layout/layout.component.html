@@ -1,37 +1,9 @@
 <app-bar [isOpen]="sidebarOpen" (closeBar)="closeSidebar()"></app-bar>
 
-<header class="app-header">
-  <div class="header-container">
-    <button class="hamburger" (click)="toggleSidebar()" aria-label="Abrir menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="logo">
-      <a routerLink="/">
-        <img src="logo.png" alt="Comunidade Shalom" class="logo-img">
-      </a>
-    </div>
-    <div class="user-info">
-      @if (user) {
-        <div class="user-menu" (click)="$event.stopPropagation()">
-          <button class="user-menu-trigger" (click)="toggleUserMenu($event)" aria-label="Abrir menu do usuário">
-            <span class="user-avatar-icon">👤</span>
-          </button>
-          @if (showUserMenu) {
-            <div class="user-dropdown">
-              <button class="dropdown-item" (click)="goToProfile()">Perfil</button>
-              <button class="dropdown-item" (click)="goToAbout()">Sobre nós</button>
-              <button class="dropdown-item danger" (click)="logout()">Sair</button>
-            </div>
-          }
-        </div>
-      } @else {
-        <button (click)="goToLogin()" class="login-btn">Entrar</button>
-      }
-    </div>
-  </div>
-</header>
+<app-header
+  (openSidebar)="toggleSidebar()"
+  (openLogin)="goToLogin()">
+</app-header>
 
 @if (showLoginModal && !user) {
   <app-login

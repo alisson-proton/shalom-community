@@ -8,7 +8,10 @@
   <div class="month-nav">
     <button class="nav-btn" (click)="prevMonth()">‹</button>
     <h2 class="month-title">{{ monthNames[currentMonth] }} {{ currentYear }}</h2>
-    <button class="nav-btn" (click)="nextMonth()">›</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button *ngIf="user" class="btn-add" (click)="openUserEventsModal()">Meus eventos</button>
+      <button class="nav-btn" (click)="nextMonth()">›</button>
+    </div>
   </div>
 
   <!-- Calendar grid -->
@@ -25,12 +28,11 @@
       (click)="selectDay(day)">
       <span class="day-number" *ngIf="day.day > 0">{{ day.day }}</span>
       <div class="event-dots" *ngIf="day.events.length > 0">
-        <span
-          *ngFor="let ev of day.events.slice(0, 3)"
-          class="event-dot"
-          [class.dot-cult]="ev.type === 'cult'"
-          [class.dot-event]="ev.type === 'event'">
-        </span>
+          <span
+            *ngFor="let ev of day.events.slice(0, 3)"
+            class="event-dot"
+            [ngClass]="getDotClass(ev)">
+          </span>
       </div>
     </div>
   </div>
@@ -54,9 +56,9 @@
 
     <div class="event-card" *ngFor="let event of selectedDayEvents">
       <div class="event-card-header">
-        <span class="event-type-badge" [ngClass]="getEventTypeClass(event.type)">
-          {{ getEventTypeLabel(event.type) }}
-        </span>
+          <span class="event-type-badge" [ngClass]="getEventBadgeClass(event)">
+            {{ getEventBadgeLabel(event) }}
+          </span>
         <span class="event-visibility">{{ getVisibilityLabel(event.visibility) }}</span>
       </div>
       <h4 class="event-title">{{ event.title }}</h4>
@@ -117,6 +119,8 @@
         </div>
       </div>
 
+        
+
       <div class="form-group">
         <label>Título *</label>
         <input type="text" [(ngModel)]="form.title" name="title" placeholder="Título do evento" required />
@@ -154,5 +158,36 @@
         <button type="submit" class="btn-primary">{{ editingEvent ? 'Salvar' : 'Criar' }}</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- User events modal (rendered independently) -->
+<div class="modal-overlay" *ngIf="showUserEventsModal" (click)="closeUserEventsModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Meus eventos</h2>
+      <button class="modal-close" (click)="closeUserEventsModal()">✕</button>
+    </div>
+
+    <div *ngIf="userEvents.length === 0" class="no-events">
+      <p>Você não possui eventos atribuídos no momento.</p>
+    </div>
+
+    <div *ngFor="let ev of userEvents" class="event-card">
+      <div class="event-card-header">
+        <span class="event-type-badge" [ngClass]="getEventBadgeClass(ev)">
+          {{ getEventBadgeLabel(ev) }}
+        </span>
+        <span class="event-visibility">{{ getVisibilityLabel(ev.visibility) }}</span>
+      </div>
+      <h4 class="event-title">{{ ev.title }}</h4>
+      <div class="event-meta">
+        <span *ngIf="ev.time">🕐 {{ ev.time }}<span *ngIf="ev.endTime"> – {{ ev.endTime }}</span></span>
+        <span *ngIf="ev.location">📍 {{ ev.location }}</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn-icon" (click)="selectEventFromModal(ev)">Ver no calendário</button>
+      </div>
+    </div>
   </div>
 </div>

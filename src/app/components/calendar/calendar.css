@@ -185,6 +185,11 @@
   background: #f7c948;
 }
 
+.event-dot.dot-escalado,
+.legend-dot.dot-escalado {
+  background: #ff4d4f;
+}
+
 .legend {
   display: flex;
   gap: 1.5rem;
@@ -274,6 +279,11 @@
 .event-type-badge.type-event {
   background: rgba(247, 201, 72, 0.2);
   color: #f7c948;
+}
+
+.event-type-badge.type-escalado {
+  background: rgba(255, 77, 79, 0.12);
+  color: #ff4d4f;
 }
 
 .event-visibility {
@@ -373,6 +383,26 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+.inline-user-panel {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 320px;
+  background: #1a1a1a;
+  border: 1px solid #363636;
+  border-radius: 10px;
+  padding: 0.75rem;
+  z-index: 1200;
+}
+.inline-panel-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:0.5rem;
+  color: #fafafa;
+  font-weight:700;
 }
 
 .modal-content {
